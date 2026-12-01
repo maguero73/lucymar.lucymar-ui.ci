@@ -121,14 +121,31 @@ onMounted(() => {
   z-index: 0;
 }
 
-.module-card:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-  border-color: var(--accent-color);
-}
+@media (hover: hover) {
+  .module-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-color: var(--accent-color);
+  }
 
-.module-card:hover::before {
-  opacity: 0.05;
+  .module-card:hover::before {
+    opacity: 0.05;
+  }
+
+  .module-card:hover .icon-wrapper {
+    transform: scale(1.2) rotate(5deg);
+  }
+
+  .module-card:hover .btn-enter {
+    padding: 10px 35px;
+    box-shadow: 0 5px 15px rgba(var(--accent-color-rgb, 0, 123, 255), 0.4);
+  }
+
+  .module-card.disabled:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--borde-color);
+  }
 }
 
 .card-content {
@@ -142,10 +159,6 @@ onMounted(() => {
   margin-bottom: 20px;
   display: inline-block;
   transition: transform 0.3s ease;
-}
-
-.module-card:hover .icon-wrapper {
-  transform: scale(1.2) rotate(5deg);
 }
 
 .module-card h3 {
@@ -171,20 +184,9 @@ onMounted(() => {
   transition: all 0.3s ease;
 }
 
-.module-card:hover .btn-enter {
-  padding: 10px 35px;
-  box-shadow: 0 5px 15px rgba(var(--accent-color-rgb, 0, 123, 255), 0.4);
-}
-
 .module-card.disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.module-card.disabled:hover {
-  transform: none;
-  box-shadow: none;
-  border-color: var(--borde-color);
 }
 
 .module-card.disabled .btn-enter {
@@ -213,5 +215,54 @@ onMounted(() => {
     color: #888;
 
     user-select: none;
+}
+
+@media (max-width: 768px) {
+  .home-hub {
+    padding: 0.5rem 0.25rem;
+    box-sizing: border-box;
+  }
+
+  .welcome-section {
+    margin-bottom: 2rem;
+  }
+
+  .welcome-section h1 {
+    font-size: 1.85rem;
+  }
+
+  .welcome-section p {
+    font-size: 0.98rem;
+  }
+
+  .modules-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .module-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: 18px;
+    box-sizing: border-box;
+  }
+
+  .icon-wrapper {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .module-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .module-card p {
+    margin-bottom: 1.25rem;
+  }
+
+  .version-footer {
+    position: static;
+    transform: none;
+    margin-top: 1.25rem;
+  }
 }
 </style>

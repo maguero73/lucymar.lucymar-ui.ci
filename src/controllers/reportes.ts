@@ -29,6 +29,10 @@ const reportesApi = {
 
     consolidarIngresos(filtros: any) {
         return api.post('/consolidado_ingresos', filtros);
+    },
+
+    consolidarBalance(filtros: any) {
+        return api.post('/consolidado_balance', filtros);
     }
 };
 

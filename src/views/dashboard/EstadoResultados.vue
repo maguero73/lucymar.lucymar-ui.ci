@@ -27,12 +27,48 @@
     <div class="filtros-glass">
       <div class="filtros-grid">
         <div class="form-group">
-          <label for="fecha_desde">Fecha Desde</label>
-          <input type="date" id="fecha_desde" v-model="store.filtros.fecha_desde">
+          <label for="fecha_desde">Fecha Desde (AAAA/MM/DD)</label>
+          <div class="custom-date-container">
+            <input 
+              type="text" 
+              id="fecha_desde" 
+              v-model="fechaDesdeDisplay" 
+              placeholder="AAAA/MM/DD"
+              maxlength="10"
+              class="date-display-input"
+              @blur="syncFechaDesde"
+              @keyup.enter="store.consolidar"
+            />
+            <span class="calendar-icon-btn" title="Seleccionar fecha">📅</span>
+            <input 
+              type="date" 
+              class="hidden-native-date"
+              :value="store.filtros.fecha_desde.replace(/\//g, '-')"
+              @input="onNativeDateInput('desde', $event)"
+            />
+          </div>
         </div>
         <div class="form-group">
-          <label for="fecha_hasta">Fecha Hasta</label>
-          <input type="date" id="fecha_hasta" v-model="store.filtros.fecha_hasta">
+          <label for="fecha_hasta">Fecha Hasta (AAAA/MM/DD)</label>
+          <div class="custom-date-container">
+            <input 
+              type="text" 
+              id="fecha_hasta" 
+              v-model="fechaHastaDisplay" 
+              placeholder="AAAA/MM/DD"
+              maxlength="10"
+              class="date-display-input"
+              @blur="syncFechaHasta"
+              @keyup.enter="store.consolidar"
+            />
+            <span class="calendar-icon-btn" title="Seleccionar fecha">📅</span>
+            <input 
+              type="date" 
+              class="hidden-native-date"
+              :value="store.filtros.fecha_hasta.replace(/\//g, '-')"
+              @input="onNativeDateInput('hasta', $event)"
+            />
+          </div>
         </div>
         <div class="form-group">
           <label for="cod_titular">Cód. Titular (0 = todos)</label>
@@ -100,9 +136,60 @@
 
 <script setup>
 import '@/assets/estadoResultados.css'
+import { ref, watch } from 'vue'
 import { useEstadoResultadosStore } from '@/store/useEstadoResultadosStore'
 
 const store = useEstadoResultadosStore()
+
+// Helpers para formato de fecha AAAA/MM/DD
+const toSlashDate = (val) => {
+  if (!val) return ''
+  const clean = String(val).split('T')[0].trim()
+  return clean.replace(/-/g, '/')
+}
+
+const toDashDate = (val) => {
+  if (!val) return ''
+  const clean = String(val).split('T')[0].trim()
+  return clean.replace(/\//g, '-')
+}
+
+const fechaDesdeDisplay = ref(toSlashDate(store.filtros.fecha_desde))
+const fechaHastaDisplay = ref(toSlashDate(store.filtros.fecha_hasta))
+
+watch(() => store.filtros.fecha_desde, (newVal) => {
+  fechaDesdeDisplay.value = toSlashDate(newVal)
+})
+
+watch(() => store.filtros.fecha_hasta, (newVal) => {
+  fechaHastaDisplay.value = toSlashDate(newVal)
+})
+
+const syncFechaDesde = () => {
+  if (!fechaDesdeDisplay.value) return
+  const dash = toDashDate(fechaDesdeDisplay.value)
+  store.filtros.fecha_desde = dash
+  fechaDesdeDisplay.value = toSlashDate(dash)
+}
+
+const syncFechaHasta = () => {
+  if (!fechaHastaDisplay.value) return
+  const dash = toDashDate(fechaHastaDisplay.value)
+  store.filtros.fecha_hasta = dash
+  fechaHastaDisplay.value = toSlashDate(dash)
+}
+
+const onNativeDateInput = (tipo, event) => {
+  const val = event.target.value
+  if (!val) return
+  if (tipo === 'desde') {
+    store.filtros.fecha_desde = val
+    fechaDesdeDisplay.value = toSlashDate(val)
+  } else {
+    store.filtros.fecha_hasta = val
+    fechaHastaDisplay.value = toSlashDate(val)
+  }
+}
 
 const formatCurrency = (value, currency) => {
   if (typeof value === 'number') {
@@ -114,9 +201,14 @@ const formatCurrency = (value, currency) => {
   return value
 }
 
+// Formato de tabla: AAAA/MM/DD
 const formatDate = (dateString) => {
   if (!dateString) return '-'
-  const [year, month, day] = dateString.split('-')
-  return `${day}/${month}/${year}`
+  const clean = String(dateString).split('T')[0]
+  const [year, month, day] = clean.split('-')
+  if (year && month && day) {
+    return `${year}/${month}/${day}`
+  }
+  return clean.replace(/-/g, '/')
 }
 </script>

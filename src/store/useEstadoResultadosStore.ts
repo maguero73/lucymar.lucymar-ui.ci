@@ -30,8 +30,8 @@ export const useEstadoResultadosStore = defineStore('estadoResultados', {
                 const codigos = this.filtros.cod_gasto.split(',').map((n: string) => parseInt(n.trim()) || 0);
 
                 const payload: any = {
-                    fecha_desde: this.filtros.fecha_desde,
-                    fecha_hasta: this.filtros.fecha_hasta,
+                    fecha_desde: String(this.filtros.fecha_desde).replace(/\//g, '-'),
+                    fecha_hasta: String(this.filtros.fecha_hasta).replace(/\//g, '-'),
                     cod_titular: this.filtros.cod_titular.split(',').map((n: string) => parseInt(n.trim()) || 0),
                     codigo_moneda: this.filtros.codigo_moneda
                 };

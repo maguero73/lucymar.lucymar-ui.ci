@@ -179,3 +179,17 @@ p {
   z-index: 1000;
   /* Asegura que quede por encima de otros elementos */
 }
+
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-areas:
+      "gastos"
+      "resultados"
+      "ingresos"
+      "estadisticas";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 100vh;
+  }
+}
